@@ -1,0 +1,200 @@
+/**
+ * Admin Dashboard — Dedicated CSS
+ * Premium SaaS-style light theme (Stripe/Shopify inspired)
+ * Complements the shared style.css design system
+ */
+
+/* Override body for admin (allow scroll on admin-body) */
+body {
+    overflow: hidden;
+}
+
+/* ── Sidebar Menu Section Label ───────────────────────────────────────────── */
+.menu-section-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    padding: 4px 16px 8px;
+    display: block;
+}
+
+/* ── Sidebar Menu Badge ───────────────────────────────────────────────────── */
+.menu-badge {
+    margin-left: auto;
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    min-width: 22px;
+    text-align: center;
+}
+
+.menu-badge.danger {
+    background-color: var(--danger-glow);
+    color: #991b1b;
+}
+
+/* ── Sidebar Live Status Strip ────────────────────────────────────────────── */
+.sidebar-live-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.live-pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--success);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: live-pulse 2s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* ── Topology Status Badge ────────────────────────────────────────────────── */
+.topo-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.topo-status-badge.online {
+    background-color: var(--success-glow);
+    color: #166534;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.topo-status-badge.offline {
+    background-color: var(--danger-glow);
+    color: #991b1b;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.topo-status-badge.online::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--success);
+    display: inline-block;
+    animation: live-pulse 2s infinite;
+}
+
+/* ── Widget Card Subtle Hover Glow ────────────────────────────────────────── */
+.widget-card:hover .widget-icon.blue {
+    background-color: #e0f2fe;
+}
+.widget-card:hover .widget-icon.green {
+    background-color: #dcfce7;
+}
+.widget-card:hover .widget-icon.purple {
+    background-color: #ede9fe;
+}
+.widget-card:hover .widget-icon.red {
+    background-color: #fee2e2;
+}
+
+/* ── Scrollbar inside admin panels ────────────────────────────────────────── */
+.admin-body::-webkit-scrollbar {
+    width: 5px;
+}
+.admin-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+.admin-body::-webkit-scrollbar-thumb {
+    background-color: #e2e8f0;
+    border-radius: 4px;
+}
+
+/* ── Alert item entry animation ───────────────────────────────────────────── */
+.alert-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* ── Topology connector animated gradient ─────────────────────────────────── */
+.topology-connector-line {
+    background: linear-gradient(90deg, 
+        rgba(14, 165, 233, 0.0) 0%, 
+        rgba(14, 165, 233, 0.18) 30%, 
+        rgba(34, 197, 94, 0.18) 70%, 
+        rgba(34, 197, 94, 0.0) 100%);
+    animation: topology-flow 3s linear infinite;
+}
+
+@keyframes topology-flow {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* ── Maint panel value emphasis ───────────────────────────────────────────── */
+.maint-val {
+    transition: color 0.5s ease;
+}
+
+/* ── Empty state helper ───────────────────────────────────────────────────── */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px;
+    color: #94a3b8;
+}
+
+.empty-state i {
+    opacity: 0.4;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+/* ── Responsive Table at smaller admin widths ─────────────────────────────── */
+@media (max-width: 1200px) {
+    .widgets-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-2x2-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topology-flow {
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .topology-connector-line {
+        display: none;
+    }
+
+    .maint-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .system-status-grid {
+        grid-template-columns: 1fr;
+    }
+}

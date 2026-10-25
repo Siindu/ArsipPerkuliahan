@@ -1,0 +1,115 @@
+@import url('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">');
+
+html,
+body {
+    font-family: "Roboto", sans-serif;
+    padding: 0;
+    margin: 0;
+    background: url('/KertasLamaKompres.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    max-width: max-content;
+}
+
+::-webkit-scrollbar{
+    width: 4px;
+}
+
+::-webkit-scrollbar-track{
+background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb{
+background-color: #4f3520;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+a:hover { color: #ffffff72; }
+
+header > a { color: #000; }
+
+nav,
+footer {
+    background-color: #3a2410;
+    width: 100%;
+}
+
+nav {
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+nav li {
+    display: inline-block;
+    padding: 20px;
+}
+
+header { margin-top: 100px; }
+
+h1 {
+    padding: 15px;
+    font-size: 28pt;
+    text-transform: uppercase;
+}
+
+h1,
+h2 {
+    padding-top: 15px;
+    margin-left: 32px;
+    display: block;
+    font-weight: bold;
+}
+
+header > p,
+#sec01,
+#sec02,
+#sec03,
+#sec04,
+#sec05,
+#sec06 {
+    margin: auto;
+    text-align: justify;
+    padding-inline: 32px;
+}
+
+#sec03 img {
+    width: 100px;
+    padding: 0;
+    margin: 0;
+}
+
+#sec03 figure {
+    float: left;
+    text-align: center;
+}
+
+tr {
+    display: grid;
+    grid-template-columns : 0.2fr 1fr;
+    gap: 50px;
+}
+
+tr:nth-child(1) th:nth-child(1) { text-align: right; }
+
+tr:nth-child(1) th:nth-child(2) { text-align: left; }
+
+td:not(td:has(p)) {
+    text-align: right;
+    padding-top: 17px;
+}
+
+footer > p { padding: 40px; }
+
+footer {
+    color: #fff;
+    position: relative;
+    text-align: center;
+    height: 100px;
+}

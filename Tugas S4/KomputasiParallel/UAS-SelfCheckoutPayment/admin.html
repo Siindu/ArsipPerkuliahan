@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — RFID Smart Retail Control Center</title>
+    <meta name="description" content="Premium IoT RFID Smart Retail Admin Dashboard — Real-time monitoring, inventory, transactions, and security alerts.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- ========== FLOATING SIDEBAR ========== -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <div style="width:38px;height:38px;border-radius:10px;background:var(--accent-glow);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;">
+                <i data-lucide="cpu" style="width:20px;height:20px;color:var(--accent);"></i>
+            </div>
+            <div>
+                <span style="font-family:var(--font-heading);font-weight:800;font-size:1rem;color:var(--primary);display:block;line-height:1.2;">RFID Control</span>
+                <span style="font-size:0.7rem;color:#64748b;font-weight:500;">Smart Retail System</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-section-label">Navigation</li>
+            <li class="menu-item active" data-panel="overview">
+                <a href="#overview" onclick="switchPanel('overview', this)">
+                    <i data-lucide="layout-dashboard" style="width:18px;height:18px;flex-shrink:0;"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="menu-item" data-panel="transactions">
+                <a href="#transactions" onclick="switchPanel('transactions', this)">
+                    <i data-lucide="receipt" style="width:18px;height:18px;flex-shrink:0;"></i>
+                    <span>Transactions</span>
+                    <span class="menu-badge" id="sidebar-txn-count">0</span>
+                </a>
+            </li>
+            <li class="menu-item" data-panel="inventory">
+                <a href="#inventory" onclick="switchPanel('inventory', this)">
+                    <i data-lucide="package-2" style="width:18px;height:18px;flex-shrink:0;"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <li class="menu-item" data-panel="security">
+                <a href="#security" onclick="switchPanel('security', this)">
+                    <i data-lucide="shield-alert" style="width:18px;height:18px;flex-shrink:0;"></i>
+                    <span>Security</span>
+                    <span class="menu-badge danger" id="sidebar-alert-count">0</span>
+                </a>
+            </li>
+            <li class="menu-item" data-panel="maintenance">
+                <a href="#maintenance" onclick="switchPanel('maintenance', this)">
+                    <i data-lucide="server" style="width:18px;height:18px;flex-shrink:0;"></i>
+                    <span>Maintenance</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-live-status">
+            <div class="live-pulse-dot"></div>
+            <div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--primary);">System Live</div>
+                <div style="font-size:0.7rem;color:#64748b;" id="sidebar-clock">--:-- --</div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="logout-btn">
+                <i data-lucide="monitor-smartphone" style="width:18px;height:18px;flex-shrink:0;"></i>
+                <span>Open Kiosk</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="admin-content">
+
+        <!-- Top Navbar -->
+        <nav class="admin-navbar">
+            <div class="nav-title">
+                <h2 id="panel-title">Overview</h2>
+                <p style="font-size:0.78rem;color:#64748b;margin-top:2px;" id="panel-subtitle">Real-time IoT monitoring dashboard</p>
+            </div>
+            <div class="nav-right">
+                <button class="nav-action-btn" id="btn-reset-db" title="Reset Database">
+                    <i data-lucide="database-backup" style="width:18px;height:18px;"></i>
+                </button>
+                <button class="nav-action-btn" id="btn-notifications" title="Alerts">
+                    <i data-lucide="bell" style="width:18px;height:18px;"></i>
+                    <span class="nav-badge-count" id="nav-alert-badge" style="display:none;">0</span>
+                </button>
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-info">
+                        <span class="profile-name">Admin User</span>
+                        <span class="profile-role">Store Manager</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Body -->
+        <div class="admin-body" id="admin-body">
+
+            <!-- ==================== PANEL: OVERVIEW ==================== -->
+            <div class="admin-panel active" id="panel-overview">
+
+                <!-- KPI Widget Cards (4 across) -->
+                <div class="widgets-grid">
+                    <div class="widget-card">
+                        <div class="widget-info">
+                            <span class="widget-label">Total Inventory</span>
+                            <span class="widget-value" id="w-inventory">—</span>
+                            <span class="widget-trend neutral" id="w-inventory-trend">
+                                <i data-lucide="package-2" style="width:10px;height:10px;"></i> units in stock
+                            </span>
+                        </div>
+                        <div class="widget-icon blue">
+                            <i data-lucide="boxes" style="width:22px;height:22px;"></i>
+                        </div>
+                    </div>
+                    <div class="widget-card">
+                        <div class="widget-info">
+                            <span class="widget-label">Transactions Today</span>
+                            <span class="widget-value" id="w-transactions">—</span>
+                            <span class="widget-trend up" id="w-txn-trend">
+                                <i data-lucide="trending-up" style="width:10px;height:10px;"></i> <span>Live</span>
+                            </span>
+                        </div>
+                        <div class="widget-icon green">
+                            <i data-lucide="receipt" style="width:22px;height:22px;"></i>
+                        </div>
+                    </div>
+                    <div class="widget-card">
+                        <div class="widget-info">
+                            <span class="widget-label">Revenue Today</span>
+                            <span class="widget-value" id="w-revenue">—</span>
+                            <span class="widget-trend up" id="w-rev-trend">
+                                <i data-lucide="trending-up" style="width:10px;height:10px;"></i> <span>+Live</span>
+                            </span>
+                        </div>
+                        <div class="widget-icon purple">
+                            <i data-lucide="banknote" style="width:22px;height:22px;"></i>
+                        </div>
+                    </div>
+                    <div class="widget-card" id="widget-alerts-card">
+                        <div class="widget-info">
+                            <span class="widget-label">Security Alerts</span>
+                            <span class="widget-value" id="w-alerts">—</span>
+                            <span class="widget-trend neutral" id="w-alert-trend">
+                                <i data-lucide="shield" style="width:10px;height:10px;"></i> <span>Monitoring</span>
+                            </span>
+                        </div>
+                        <div class="widget-icon red">
+                            <i data-lucide="shield-alert" style="width:22px;height:22px;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IoT Topology Flow Panel -->
+                <div class="topology-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                        <div>
+                            <h3 style="font-size:1rem;font-weight:800;">Live IoT Architecture</h3>
+                            <p style="font-size:0.75rem;color:#64748b;margin-top:2px;">Distributed node topology — Oracle Cloud Infrastructure</p>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:#64748b;">
+                            <span class="topology-pulse-dot"></span>
+                            All systems operational
+                        </div>
+                    </div>
+
+                    <div class="topology-flow">
+                        <div class="topology-connector-line"></div>
+
+                        <!-- Node 1: RFID Reader -->
+                        <div class="topology-node active" id="topo-rfid-reader">
+                            <div class="topology-node-icon">
+                                <i data-lucide="radar" style="width:22px;height:22px;"></i>
+                            </div>
+                            <div class="topology-node-name">RFID Checkout Reader</div>
+                            <div class="topology-node-meta" id="topo-reader-ping">—</div>
+                            <div class="topo-status-badge online">Online</div>
+                        </div>
+
+                        <i data-lucide="chevrons-right" style="width:20px;height:20px;color:#cbd5e1;flex-shrink:0;"></i>
+
+                        <!-- Node 2: Security Gate -->
+                        <div class="topology-node active" id="topo-sec-gate">
+                            <div class="topology-node-icon">
+                                <i data-lucide="door-closed" style="width:22px;height:22px;"></i>
+                            </div>
+                            <div class="topology-node-name">RFID Security Gate</div>
+                            <div class="topology-node-meta" id="topo-gate-ping">—</div>
+                            <div class="topo-status-badge online">Online</div>
+                        </div>
+
+                        <i data-lucide="chevrons-right" style="width:20px;height:20px;color:#cbd5e1;flex-shrink:0;"></i>
+
+                        <!-- Node 3: Raspberry Pi -->
+                        <div class="topology-node active" id="topo-raspi">
+                            <div class="topology-node-icon">
+                                <i data-lucide="circuit-board" style="width:22px;height:22px;"></i>
+                            </div>
+                            <div class="topology-node-name">Raspberry Pi Gateway</div>
+                            <div class="topology-node-meta" id="topo-raspi-ping">—</div>
+                            <div class="topo-status-badge online">Online</div>
+                        </div>
+
+                        <i data-lucide="chevrons-right" style="width:20px;height:20px;color:#cbd5e1;flex-shrink:0;"></i>
+
+                        <!-- Node 4: Oracle Cloud VM -->
+                        <div class="topology-node active" id="topo-oci">
+                            <div class="topology-node-icon">
+                                <i data-lucide="cloud" style="width:22px;height:22px;"></i>
+                            </div>
+                            <div class="topology-node-name">Oracle Cloud VM</div>
+                            <div class="topology-node-meta" id="topo-oci-ping">—</div>
+                            <div class="topo-status-badge online">Online</div>
+                        </div>
+
+                        <i data-lucide="chevrons-right" style="width:20px;height:20px;color:#cbd5e1;flex-shrink:0;"></i>
+
+                        <!-- Node 5: MySQL Database -->
+                        <div class="topology-node active" id="topo-mysql">
+                            <div class="topology-node-icon">
+                                <i data-lucide="database" style="width:22px;height:22px;"></i>
+                            </div>
+                            <div class="topology-node-name">MySQL Database</div>
+                            <div class="topology-node-meta" id="topo-mysql-ping">—</div>
+                            <div class="topo-status-badge online">Online</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2x2 Charts Grid -->
+                <div class="charts-2x2-grid">
+                    <!-- Chart 1: Revenue Trend -->
+                    <div class="card chart-card-wrapper" style="padding:20px;">
+                        <div class="chart-card-title">
+                            <i data-lucide="trending-up" style="width:16px;height:16px;color:var(--accent);"></i>
+                            Revenue Trend
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-revenue"></canvas>
+                        </div>
+                    </div>
+                    <!-- Chart 2: Transactions per Hour -->
+                    <div class="card chart-card-wrapper" style="padding:20px;">
+                        <div class="chart-card-title">
+                            <i data-lucide="activity" style="width:16px;height:16px;color:var(--success);"></i>
+                            Transactions per Hour
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-txn-hour"></canvas>
+                        </div>
+                    </div>
+                    <!-- Chart 3: Inventory by Category -->
+                    <div class="card chart-card-wrapper" style="padding:20px;">
+                        <div class="chart-card-title">
+                            <i data-lucide="pie-chart" style="width:16px;height:16px;color:#7c3aed;"></i>
+                            Inventory by Category
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-inventory-cat"></canvas>
+                        </div>
+                    </div>
+                    <!-- Chart 4: Security Incidents -->
+                    <div class="card chart-card-wrapper" style="padding:20px;">
+                        <div class="chart-card-title">
+                            <i data-lucide="shield-alert" style="width:16px;height:16px;color:var(--danger);"></i>
+                            Security Incidents
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-incidents"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions Quick View -->
+                <div class="table-card" style="margin-bottom:0;">
+                    <div class="table-header-row">
+                        <span class="table-title">Recent Transactions</span>
+                        <button class="btn btn-secondary" style="padding:8px 16px;font-size:0.8rem;" onclick="switchPanel('transactions', null)">
+                            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i> View All
+                        </button>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table" id="overview-txn-table">
+                            <thead>
+                                <tr>
+                                    <th>Txn ID</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overview-txn-tbody">
+                                <tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:32px;">No transactions yet. Use the kiosk to simulate a purchase.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PANEL: TRANSACTIONS ==================== -->
+            <div class="admin-panel" id="panel-transactions">
+                <div class="table-card">
+                    <div class="table-header-row">
+                        <span class="table-title">All Transactions</span>
+                        <div style="display:flex;gap:10px;">
+                            <span class="badge badge-paid" style="font-size:0.75rem;" id="txn-success-badge">0 Successful</span>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table" id="full-txn-table">
+                            <thead>
+                                <tr>
+                                    <th>Txn ID</th>
+                                    <th>Customer ID</th>
+                                    <th>Items</th>
+                                    <th>Payment Method</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-txn-tbody">
+                                <tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:32px;">No transactions yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PANEL: INVENTORY ==================== -->
+            <div class="admin-panel" id="panel-inventory">
+                <div class="table-card">
+                    <div class="table-header-row">
+                        <span class="table-title">Product Inventory</span>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <span style="font-size:0.8rem;color:#64748b;" id="inv-last-updated">Updated just now</span>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table" id="inv-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>RFID Tag</th>
+                                    <th>Category</th>
+                                    <th>Unit Price</th>
+                                    <th>Stock Level</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inv-tbody">
+                                <tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:32px;">Loading inventory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PANEL: SECURITY ==================== -->
+            <div class="admin-panel" id="panel-security">
+                <!-- Action Buttons -->
+                <div style="display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap;align-items:center;">
+                    <button class="btn btn-danger" id="btn-simulate-breach" style="padding:12px 24px;">
+                        <i data-lucide="siren" style="width:18px;height:18px;"></i>
+                        Simulate Unpaid Breach
+                    </button>
+                    <button class="btn btn-secondary" id="btn-clear-alerts" style="padding:12px 24px;">
+                        <i data-lucide="trash-2" style="width:18px;height:18px;"></i>
+                        Clear All Alerts
+                    </button>
+                    <div style="margin-left:auto;font-size:0.8rem;color:#64748b;display:flex;align-items:center;gap:8px;">
+                        <span class="live-pulse-dot"></span>
+                        Gate monitoring active
+                    </div>
+                </div>
+
+                <!-- Security Layout: Full Alert List -->
+                <div class="table-card" style="margin-bottom:24px;">
+                    <div class="table-header-row">
+                        <span class="table-title">Security Alert Log</span>
+                        <span class="badge badge-unpaid" id="security-count-badge">0 Alerts</span>
+                    </div>
+                    <div id="security-alerts-list" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;margin-top:8px;">
+                        <div style="text-align:center;color:#94a3b8;padding:32px;">No security alerts recorded.</div>
+                    </div>
+                </div>
+
+                <!-- Exit Gate Simulation Card -->
+                <div class="card" style="border-left:4px solid var(--accent);">
+                    <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:4px;">Admin Exit Gate Simulator</h3>
+                    <p style="font-size:0.8rem;color:#64748b;margin-bottom:16px;">Test RFID gate response — simulates a customer passing through with an unpaid item.</p>
+                    <button class="btn btn-secondary" id="btn-admin-gate-sim" style="padding:10px 20px;font-size:0.85rem;">
+                        <i data-lucide="door-open" style="width:16px;height:16px;"></i>
+                        Run Gate Simulation
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== PANEL: MAINTENANCE ==================== -->
+            <div class="admin-panel" id="panel-maintenance">
+
+                <!-- System Vitals Row -->
+                <div class="maint-card" style="margin-bottom:24px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                        <div>
+                            <h3 style="font-size:1rem;font-weight:800;">System Vitals</h3>
+                            <p style="font-size:0.75rem;color:#64748b;margin-top:2px;">Raspberry Pi Edge Gateway + Oracle Cloud VM</p>
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--success);display:flex;align-items:center;gap:6px;font-weight:600;">
+                            <span class="topology-pulse-dot"></span>
+                            Live Monitoring
+                        </div>
+                    </div>
+                    <div class="maint-grid">
+                        <div class="maint-item">
+                            <span class="maint-val" id="maint-cpu">--</span>
+                            <span class="maint-lbl">Raspberry Pi CPU</span>
+                        </div>
+                        <div class="maint-item">
+                            <span class="maint-val" id="maint-latency">--</span>
+                            <span class="maint-lbl">OCI Latency</span>
+                        </div>
+                        <div class="maint-item">
+                            <span class="maint-val" id="maint-packet-loss">--</span>
+                            <span class="maint-lbl">Packet Loss</span>
+                        </div>
+                        <div class="maint-item">
+                            <span class="maint-val" id="maint-uptime">--</span>
+                            <span class="maint-lbl">System Uptime</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node-by-Node Network Status -->
+                <div class="system-status-grid">
+                    <div>
+                        <h3 style="font-size:1rem;font-weight:800;margin-bottom:16px;">Node Network Status</h3>
+                        <div class="status-network-list" id="network-status-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Maintenance Log -->
+                    <div>
+                        <h3 style="font-size:1rem;font-weight:800;margin-bottom:16px;">System Event Log</h3>
+                        <div class="card" style="padding:20px;height:calc(100% - 36px);overflow-y:auto;">
+                            <div id="maint-log-list" style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end admin-body -->
+    </main><!-- end admin-content -->
+</div><!-- end admin-container -->
+
+<!-- Toast Notification Container -->
+<div id="toast-container" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none;"></div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="shared.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

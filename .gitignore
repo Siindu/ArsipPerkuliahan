@@ -1,0 +1,209 @@
+# ============================================
+# .gitignore serbaguna - Arsip Perkuliahan
+# ============================================
+
+# ---------- RAHASIA & KREDENSIAL ----------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+secrets.json
+secrets.yml
+secrets.yaml
+credentials.json
+service-account*.json
+config.local.*
+*.keystore
+*.jks
+
+# File teks pribadi (cek isinya dulu!)
+lupaPassword.txt
+lupaPin.txt
+*password*.txt
+*passwd*.txt
+*pin*.txt
+*token*.txt
+*rahasia*.txt
+
+# ---------- PYTHON ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+.ipynb_checkpoints/
+*.pyo
+
+# ---------- C / C++ ----------
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.ilk
+*.pdb
+*.gch
+*.pch
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.stackdump
+
+# ---------- JAVA / KOTLIN / ANDROID ----------
+*.class
+*.war
+*.ear
+hs_err_pid*
+.gradle/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.iml
+out/
+target/
+
+# ---------- JAVASCRIPT / NODE / WEB ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.yarn/
+.pnpm-store/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.vite/
+.angular/
+.svelte-kit/
+coverage/
+*.tsbuildinfo
+
+# ---------- PHP / LARAVEL ----------
+vendor/
+/storage/*.key
+.phpunit.result.cache
+composer.phar
+
+# ---------- C# / .NET / VISUAL STUDIO ----------
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+packages/
+
+# ---------- GO / RUST / RUBY ----------
+*.test
+/go/pkg/
+Cargo.lock.bak
+.bundle/
+
+# ---------- DATABASE (lokal) ----------
+*.sqlite
+*.sqlite3
+*.db-journal
+*.mdb
+*.ldb
+
+# ---------- EDITOR & IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.code-workspace
+
+# ---------- SISTEM OPERASI ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+*.lnk
+
+# ---------- FILE SEMENTARA & LOG ----------
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+*.orig
+*.rej
+*.cache
+*.pid
+
+# ---------- TEMP OFFICE / DOKUMEN ----------
+~$*
+.~lock.*#
+*.asd
+*.wbk
+
+# ---------- LATEX ----------
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+
+# ---------- OPSIONAL: FILE BESAR ----------
+/Tugas S3/BahasaIndonesia/BestProjectLearningOBE/VideoPodcast-PerbandinganImplementasiCLIL-KelompokKata.mp4
+/Tugas S3/PraktikumSistemOperasi/240010039_PasekArdianaSindu_PeaktikumSistemOperasi_IP_Public.pdf
+/Tugas S3/PraktikumSistemOperasi/240010039_PasekArdianaSindu_PraktikumSistemOperasi_BuktiApprovalGithubEducation.pdf
+# Hapus tanda # di baris bawah kalau tidak mau
+# file besar ikut ke GitHub (batas 100 MB per file).
+# *.mp4
+# *.mkv
+# *.avi
+# *.mov
+# *.zip
+# *.7z
+# *.rar
+# *.iso

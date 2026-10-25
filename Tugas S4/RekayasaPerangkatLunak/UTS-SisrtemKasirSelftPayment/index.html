@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self Checkout System — Minimarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Global navbar (visible on kiosk screens) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6h15l-1.5 9H8L6 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+        <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+      </svg>
+      <span data-i18n="appBrand">Self Checkout</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-lang-toggle btn-sm" id="btn-change-language">
+        Change Language
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btn-admin-login-nav" data-i18n="adminLogin">
+        Admin Login
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SCREEN 0 — Language Selection
+       ============================================================ -->
+  <section id="screen-language" class="screen active" data-hide-navbar="true">
+    <div class="language-card card card-glass card-elevated">
+      <div class="language-icon" aria-hidden="true">🌐</div>
+      <h1 class="language-title">Pilih Bahasa / Select Language</h1>
+      <p class="language-subtitle">
+        Pilih bahasa untuk melanjutkan transaksi / <br>
+        Please choose your preferred language
+      </p>
+      <div class="language-options">
+        <button type="button" class="btn btn-lang" id="btn-lang-id" data-lang="id">
+          Bahasa Indonesia
+        </button>
+        <button type="button" class="btn btn-lang" id="btn-lang-en" data-lang="en">
+          English
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 1 — Welcome
+       ============================================================ -->
+  <section id="screen-welcome" class="screen" data-hide-navbar="true">
+    <div class="welcome-content">
+      <div class="welcome-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 12h8l4 32h32l6-24H20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="28" cy="52" r="4" stroke="currentColor" stroke-width="3"/>
+          <circle cx="48" cy="52" r="4" stroke="currentColor" stroke-width="3"/>
+        </svg>
+      </div>
+      <h1 class="app-title" data-i18n="welcomeTitle">Self Checkout System</h1>
+      <p class="app-subtitle" data-i18n="welcomeSubtitle">
+        Fast, cashless self-checkout with integrated EAS security.<br>
+        Scan items, pay via QRIS, and exit securely.
+      </p>
+      <button class="btn btn-primary btn-xl" id="btn-start-checkout" data-i18n="startCheckout">
+        Start Checkout
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btn-admin-login-welcome" data-i18n="adminLogin">
+        Admin Login
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN — Admin Login
+       ============================================================ -->
+  <section id="screen-login" class="screen" data-hide-navbar="true">
+    <div class="login-card card card-glass card-elevated">
+      <div class="login-header">
+        <div class="login-icon" aria-hidden="true">🔐</div>
+        <h2 class="screen-title">Admin Login</h2>
+        <p class="login-subtitle">Masuk untuk mengakses dashboard admin</p>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" placeholder="Masukkan username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="Masukkan password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Login</button>
+      </form>
+
+      <button class="btn btn-ghost btn-sm btn-block login-back" id="btn-login-back">
+        &larr; Kembali ke Kiosk
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 2 — Scan Product
+       ============================================================ -->
+  <section id="screen-scan" class="screen">
+    <div class="scan-layout">
+      <div class="scan-left card card-glass">
+        <h2 class="screen-title" data-i18n="scanTitle">Scan Product</h2>
+        <p class="scan-instruction" data-i18n="scanInstruction">Please scan your item using barcode scanner</p>
+
+        <div class="scanner-status">
+          <span class="status-dot"></span>
+          <span class="status-label" data-i18n="scannerConnected">Scanner Connected</span>
+        </div>
+
+        <div class="scanner-visual" aria-hidden="true">
+          <div class="barcode-icon">
+            <div class="barcode-lines">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="barcode-hint" data-i18n="waitingScan">Waiting for scan&hellip;</p>
+          </div>
+        </div>
+
+        <p class="scan-demo-hint">
+          <strong>Demo:</strong> Press <kbd>1</kbd> Milk &middot; <kbd>2</kbd> Bread &middot; <kbd>3</kbd> Water &middot; <kbd>4</kbd> Snack
+        </p>
+      </div>
+
+      <div class="scan-right card card-glass card-elevated">
+        <div class="cart-header">
+          <svg class="cart-icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9H8L6 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+            <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+          </svg>
+          <h2 data-i18n="cart">Shopping Cart</h2>
+        </div>
+
+        <div class="cart-table-wrap">
+          <table class="cart-table" id="cart-table">
+            <thead>
+              <tr>
+                <th data-i18n="product">Product</th>
+                <th data-i18n="price">Price</th>
+                <th data-i18n="qty">Qty</th>
+                <th data-i18n="subtotal">Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-list"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-empty" id="cart-empty">
+          <p data-i18n="cartEmpty">No items yet. Scan a product to begin.</p>
+        </div>
+
+        <div class="cart-footer">
+          <div class="total-row">
+            <span data-i18n="grandTotal">Grand Total</span>
+            <span id="cart-total" class="total-amount">Rp 0</span>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="btn-go-payment" disabled data-i18n="checkout">
+            Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 3 — Payment
+       ============================================================ -->
+  <section id="screen-payment" class="screen">
+    <div class="payment-card card card-glass card-elevated">
+
+      <h2 class="screen-title" data-i18n="payment">Payment</h2>
+      <p class="payment-subtitle" data-i18n="paymentSubtitle">Choose a cashless payment method</p>
+
+      <div class="payment-summary">
+        <h3 class="payment-summary-title" data-i18n="paymentSummary">Payment Summary</h3>
+        <div class="summary-row">
+          <span data-i18n="totalItems">Total Items</span>
+          <strong id="payment-item-count">0</strong>
+        </div>
+        <div class="summary-row">
+          <span data-i18n="grandTotal">Grand Total</span>
+          <strong id="payment-total" class="summary-total">Rp 0</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row">
+          <span data-i18n="paymentMethod">Payment Method</span>
+          <strong id="payment-method-label" class="summary-method">—</strong>
+        </div>
+      </div>
+
+      <div class="payment-methods" id="payment-methods" role="radiogroup" aria-label="Payment methods">
+        <button type="button" class="payment-option" data-method="qris" aria-pressed="false">
+          <span class="payment-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="3" height="3" fill="currentColor"/><rect x="18" y="14" width="3" height="3" fill="currentColor"/><rect x="14" y="18" width="3" height="3" fill="currentColor"/><rect x="18" y="18" width="3" height="3" fill="currentColor"/></svg>
+          </span>
+          <span class="payment-option-label" data-i18n="qris">QRIS</span>
+        </button>
+        <button type="button" class="payment-option" data-method="debit" aria-pressed="false">
+          <span class="payment-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <span class="payment-option-label" data-i18n="debitCard">Debit Card</span>
+        </button>
+        <button type="button" class="payment-option" data-method="credit" aria-pressed="false">
+          <span class="payment-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="15" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+          <span class="payment-option-label" data-i18n="creditCard">Credit Card</span>
+        </button>
+      </div>
+
+      <!-- Dynamic panel per method -->
+      <div id="payment-panel" class="payment-panel hidden"></div>
+
+      <!-- Action buttons -->
+      <div class="payment-actions" id="payment-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="btn-cancel-payment" data-i18n="cancel">
+          Cancel
+        </button>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-pay-now" data-i18n="payNow">
+          Pay Now
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 4 — Payment Success
+       ============================================================ -->
+  <section id="screen-success" class="screen">
+    <div class="success-card card card-glass card-elevated">
+      <div class="success-checkmark" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="38" stroke="currentColor" stroke-width="3"/>
+          <path class="check-path" d="M24 40l10 10 22-22" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h2 class="success-title" data-i18n="paymentSuccess">Payment Successful</h2>
+      <p class="transaction-id">
+        <span data-i18n="transactionId">Transaction ID</span>: <strong id="transaction-id">—</strong>
+      </p>
+
+      <div class="sdc-instruction card-inner">
+        <div class="sdc-icon" aria-hidden="true">📦</div>
+        <p data-i18n="sdcInstruction">
+          Please place your shopping bag into<br>
+          <strong>Smart Deactivation Chamber (SDC)</strong>
+        </p>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" id="btn-go-sdc" data-i18n="proceedSdc">
+        Proceed to SDC
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 5 — SDC Verification
+       ============================================================ -->
+  <section id="screen-sdc" class="screen">
+    <div class="sdc-card card card-glass card-elevated">
+      <h2 class="screen-title" data-i18n="sdcTitle">SDC Verification</h2>
+
+      <div class="sdc-spinner" id="sdc-spinner" aria-hidden="true">
+        <div class="spinner-ring"></div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="sdc-progress"></div>
+      </div>
+
+      <ul class="sdc-steps" id="sdc-steps">
+        <li class="sdc-step" data-step="0">
+          <span class="step-icon">○</span>
+          <span data-i18n="sdcStep1">Detecting EAS tags</span>
+        </li>
+        <li class="sdc-step" data-step="1">
+          <span class="step-icon">○</span>
+          <span data-i18n="sdcStep2">Deactivating tags</span>
+        </li>
+        <li class="sdc-step" data-step="2">
+          <span class="step-icon">○</span>
+          <span data-i18n="sdcStep3">Verifying tags</span>
+        </li>
+      </ul>
+
+      <div class="sdc-result hidden" id="sdc-result">
+        <div class="sdc-result-badge">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="sdcSuccess">Success — All tags deactivated</span>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" id="btn-go-exit" data-i18n="continueExit">
+          Continue to Exit Gate
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 6 — Exit Gate
+       ============================================================ -->
+  <section id="screen-exit" class="screen">
+    <div class="exit-card card card-glass card-elevated">
+      <div class="gate-illustration" aria-hidden="true">
+        <div class="gate-frame">
+          <div class="gate-pillar left"></div>
+          <div class="gate-pillar right"></div>
+          <div class="gate-beam"></div>
+          <div class="gate-light green"></div>
+        </div>
+        <div class="gate-person">
+          <div class="person-head"></div>
+          <div class="person-body"></div>
+          <div class="person-bag"></div>
+        </div>
+      </div>
+
+      <h2 class="exit-title" data-i18n="exitTitle">Security Verification Passed</h2>
+      <p class="exit-message" data-i18n="exitMessage">You may now exit the store. Thank you for shopping!</p>
+
+      <button class="btn btn-primary btn-lg" id="btn-finish" data-i18n="startNewSession">
+        Start New Session
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 7 — Admin Dashboard
+       ============================================================ -->
+  <section id="screen-admin" class="screen" data-hide-navbar="true">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <span class="admin-brand-icon" aria-hidden="true">🛒</span>
+          <span>Admin Panel</span>
+        </div>
+
+        <nav class="admin-nav">
+          <button class="admin-nav-item active" data-admin-tab="products">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+            Product Management
+          </button>
+          <button class="admin-nav-item" data-admin-tab="transactions">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Transaction Monitoring
+          </button>
+          <button class="admin-nav-item" data-admin-tab="alerts">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Alert Monitoring
+          </button>
+        </nav>
+
+        <button class="btn btn-danger btn-sm admin-logout" id="btn-admin-logout">
+          Logout
+        </button>
+      </aside>
+
+      <main class="admin-main">
+        <!-- Product Management -->
+        <div class="admin-tab active" id="admin-tab-products">
+          <div class="admin-tab-header">
+            <h2 class="admin-page-title">Product Management</h2>
+            <p class="admin-tab-desc">Daftar produk dalam inventori minimarket</p>
+          </div>
+          <div class="admin-table-wrap card card-glass">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Barcode</th>
+                  <th>Nama Produk</th>
+                  <th>Harga</th>
+                  <th>Stock</th>
+                  <th>EAS Tag</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Transaction Monitoring -->
+        <div class="admin-tab" id="admin-tab-transactions">
+          <div class="admin-tab-header">
+            <h2 class="admin-page-title">Transaction Monitoring</h2>
+            <p class="admin-tab-desc">Riwayat transaksi self-checkout (dummy data)</p>
+          </div>
+          <div class="stat-grid stat-grid-compact">
+            <div class="stat-card card-glass">
+              <span class="stat-label">Total Transactions</span>
+              <span class="stat-value">142</span>
+            </div>
+            <div class="stat-card card-glass">
+              <span class="stat-label">Revenue Today</span>
+              <span class="stat-value">Rp 4.250.000</span>
+            </div>
+          </div>
+          <div class="admin-table-wrap card card-glass">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tanggal</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>SDC</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tx-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Alert Monitoring -->
+        <div class="admin-tab" id="admin-tab-alerts">
+          <div class="admin-tab-header">
+            <h2 class="admin-page-title">Alert Monitoring</h2>
+            <p class="admin-tab-desc">Notifikasi keamanan EAS dan sistem (dummy data)</p>
+          </div>
+          <div class="stat-grid stat-grid-compact">
+            <div class="stat-card card-glass">
+              <span class="stat-label">Active Alerts</span>
+              <span class="stat-value alert">3</span>
+            </div>
+          </div>
+          <div class="alerts-list" id="admin-alerts-list"></div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
