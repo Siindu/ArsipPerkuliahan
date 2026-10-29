@@ -1,0 +1,202 @@
+ .gitignore                                         |   209 [32m+[m
+ ...0010039-PasekArdianaSindu-StaticRouting-UAS.pkt |   Bin [31m0[m -> [32m78838[m bytes
+ .../240010039-PasekArdianaSindu-VLAN-UAS.pkt       |   Bin [31m0[m -> [32m52730[m bytes
+ .../240010039_PasekArdianaSindu_StaticRouting.pkt  |   Bin [31m0[m -> [32m50736[m bytes
+ ...asekArdianaSindu_TrafficFilteringAssignment.pkt |   Bin [31m0[m -> [32m85668[m bytes
+ SiscoPacketTreacer/Peryemuan14.pkt                 |   Bin [31m0[m -> [32m52706[m bytes
+ .../240010039_PasekArdianaSindu_KasirSederhana.cpp |    55 [32m+[m
+ Tugas C++/Algoritma/BMIBeratTinggiBadan.cpp        |    37 [32m+[m
+ Tugas C++/Tes.cpp                                  |  5513 [32m++++++[m
+ Tugas C++/Tugas1/CircularRotatios2.cc              |    41 [32m+[m
+ Tugas C++/Tugas1/Circularration1.cc                |    48 [32m+[m
+ Tugas C++/Tugas1/Coba-coba.cc                      |    32 [32m+[m
+ Tugas C++/Tugas1/Coba-cobaTugas2.cc                |    24 [32m+[m
+ Tugas C++/Tugas1/TemperatureAnalysis.cc            |    37 [32m+[m
+ Tugas C++/Tugas1/TemperatureAnalysis3.cc           |    32 [32m+[m
+ Tugas C++/Tugas1/cobaStruct.cpp                    |    34 [32m+[m
+ Tugas C++/Tugas1/tempCodeRunnerFile.cpp            |     2 [32m+[m
+ Tugas C++/Tugas2/AtmProgramStruct.cpp              |   249 [32m+[m
+ Tugas C++/Tugas2/Coba.cpp                          |    11 [32m+[m
+ Tugas C++/Tugas2/SelectionSort.cpp                 |    48 [32m+[m
+ Tugas C++/UTS.cpp                                  |   106 [32m+[m
+ Tugas C++/elseif.cpp                               |    67 [32m+[m
+ Tugas C++/forloop.cpp                              |    19 [32m+[m
+ Tugas C++/function.cpp                             |    60 [32m+[m
+ Tugas C++/ka.cpp                                   |    31 [32m+[m
+ Tugas C++/kalkulaktor.cpp                          |    98 [32m+[m
+ Tugas C++/matrixprod.cpp                           |    77 [32m+[m
+ Tugas C++/matrixsum.cpp                            |    44 [32m+[m
+ Tugas C++/recursion.cpp                            |    20 [32m+[m
+ Tugas C++/whileloop.cpp                            |    15 [32m+[m
+ Tugas HTML/BelajarFormRegistrasi.html              |   126 [32m+[m
+ Tugas HTML/Catetan.html                            |    30 [32m+[m
+ Tugas HTML/FormLogin.html                          |    67 [32m+[m
+ Tugas HTML/Github/CobakKesekianKali.html           |    16 [32m+[m
+ Tugas HTML/Latihan.css                             |    32 [32m+[m
+ Tugas HTML/Latihan1.html                           |    41 [32m+[m
+ Tugas HTML/Latihan2.html                           |   100 [32m+[m
+ Tugas HTML/LatihanGithub/CobaGitHub.html           |    12 [32m+[m
+ Tugas HTML/LatihanStyle.html                       |    30 [32m+[m
+ Tugas HTML/LatihanStyleInternal.html               |    59 [32m+[m
+ Tugas HTML/Pertemuan7/index.html                   |    55 [32m+[m
+ Tugas HTML/Pertemuan7/style.css                    |   155 [32m+[m
+ Tugas HTML/Source/D.png                            |   Bin [31m0[m -> [32m105176[m bytes
+ Tugas HTML/Source/D1.png                           |   Bin [31m0[m -> [32m189717[m bytes
+ .../TugasFrontEndWebDevPer6/KertasLamaKompres.png  |   Bin [31m0[m -> [32m437432[m bytes
+ Tugas HTML/TugasFrontEndWebDevPer6/internet.html   |   190 [32m+[m
+ .../TugasFrontEndWebDevPer6/jcrlicklider.jpg       |   Bin [31m0[m -> [32m18445[m bytes
+ Tugas HTML/TugasFrontEndWebDevPer6/style.css       |   115 [32m+[m
+ .../BMIFlowChart,Pseudocode,Deskriptif.pdf         |   Bin [31m0[m -> [32m147874[m bytes
+ .../AlgoritmaStrukturData/TugasFlowchartWord.pdf   |   Bin [31m0[m -> [32m2313906[m bytes
+ ...sekArdianaSindu_EducationAndResearchArticle.pdf |   Bin [31m0[m -> [32m1562361[m bytes
+ ...0010039_PasekArdianaSindu_GPSSystemsArticle.pdf |   Bin [31m0[m -> [32m821349[m bytes
+ .../240010039_PasekArdianaSindu_UASBhsaAsing1.pdf  |   Bin [31m0[m -> [32m483632[m bytes
+ .../BahasaAsing1/BhsaInggrisArtikelTugas2.pdf      |   Bin [31m0[m -> [32m1424353[m bytes
+ .../BahasaAsing1/BhsaInggrisArtikelTugas3.pdf      |   Bin [31m0[m -> [32m1054796[m bytes
+ Tugas S1 & S2/BahasaAsing1/BhsaInggrisCariKata.pdf |   Bin [31m0[m -> [32m550702[m bytes
+ .../BahasaAsing1/TugasTranslateBhsaInggris.pdf     |   Bin [31m0[m -> [32m2545125[m bytes
+ Tugas S1 & S2/BahasaAsing1/UTSBhsaInggris.pdf      |   Bin [31m0[m -> [32m1296495[m bytes
+ Tugas S1 & S2/BahasaAsing2/BahasaAsing2Tugas1.pdf  |   Bin [31m0[m -> [32m418025[m bytes
+ .../BahasaAsing2/UTSPendidikanBahasaAsingBA241.pdf |   Bin [31m0[m -> [32m242696[m bytes
+ .../BasisData/BasisDataDefinisiAtribut.pdf         |   Bin [31m0[m -> [32m1034774[m bytes
+ Tugas S1 & S2/BasisData/DITBasisData.pdf           |   Bin [31m0[m -> [32m646984[m bytes
+ .../BasisData/RangkumanAtributBasisData.pdf        |   Bin [31m0[m -> [32m124638[m bytes
+ .../TugasKapasitorDasarRangkaianElektronika.pdf    |   Bin [31m0[m -> [32m1125938[m bytes
+ .../UTSDasarRangkaianElektronika.pdf               |   Bin [31m0[m -> [32m894786[m bytes
+ Tugas S1 & S2/FisikaDasar1/UASFisikaDasar.pdf      |   Bin [31m0[m -> [32m1200737[m bytes
+ Tugas S1 & S2/FisikaDasar1/UTSFisika.pdf           |   Bin [31m0[m -> [32m1193625[m bytes
+ Tugas S1 & S2/Kalkulus/KalkulusTugas1.pdf          |   Bin [31m0[m -> [32m811378[m bytes
+ Tugas S1 & S2/Kalkulus/UTSKalkulus.pdf             |   Bin [31m0[m -> [32m779623[m bytes
+ Tugas S1 & S2/MatDiskrit/QuisMatDis.pdf            |   Bin [31m0[m -> [32m2308365[m bytes
+ Tugas S1 & S2/MatDiskrit/QuisMatDis2Per14.pdf      |   Bin [31m0[m -> [32m1408773[m bytes
+ Tugas S1 & S2/MatDiskrit/TugasMatDisEkspresi.pdf   |   Bin [31m0[m -> [32m295411[m bytes
+ Tugas S1 & S2/MatDiskrit/UASMatdis.pdf             |   Bin [31m0[m -> [32m450926[m bytes
+ Tugas S1 & S2/MatDiskrit/UTSMatDis.pdf             |   Bin [31m0[m -> [32m1223392[m bytes
+ .../UTSPendidikanKewarganegaraan.pdf               |   Bin [31m0[m -> [32m146772[m bytes
+ .../PendidikanPancasila/Tugas1Pancasila.pdf        |   Bin [31m0[m -> [32m288592[m bytes
+ .../PendidikanPancasila/UTSPendidikanPancasila.pdf |   Bin [31m0[m -> [32m464671[m bytes
+ ...GORITMA DAN STRUKTUR DATA_PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m430004[m bytes
+ .../PraktikumBasisData/Quiz-Union&Subqery.sql      |    13 [32m+[m
+ ...39_PasekArdianaSindu_BahasaIndonesia_KuisII.pdf |   Bin [31m0[m -> [32m239751[m bytes
+ ...sekArdianaSindu_BahasaIndonesia_TugasE-Book.pdf |   Bin [31m0[m -> [32m971763[m bytes
+ .../Artikel-PerbandinganImplementasiCLIL.docx      |   Bin [31m0[m -> [32m37326[m bytes
+ .../PPT-PerbandinganImplementasiCLIL.pptx          |   Bin [31m0[m -> [32m8978043[m bytes
+ .../BestProjectLearningOBE/README.md               |    38 [32m+[m
+ ...mester-BI-DI251-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m370458[m bytes
+ ...9_PasekArdianaSindu-KomunikasiData-Kelompok.pdf |   Bin [31m0[m -> [32m150902[m bytes
+ ...10039_PasekArdianaSindu_Kuis-KomunikasiData.pdf |   Bin [31m0[m -> [32m4195482[m bytes
+ ...0039_PasekArdianaSindu_Kuis2-KomunikasiData.pdf |   Bin [31m0[m -> [32m366763[m bytes
+ ...dianaSindu_Kuis3-KomunikasiData-TulisTangan.pdf |   Bin [31m0[m -> [32m174350[m bytes
+ ...0039_PasekArdianaSindu_Kuis3-KomunikasiData.pdf |   Bin [31m0[m -> [32m178334[m bytes
+ ...010039_PasekArdianaSindu_UTS-KomunikasiData.pdf |   Bin [31m0[m -> [32m3089375[m bytes
+ ...PasekArdianaSindu__KomunikasiData_TugasPrt2.pdf |   Bin [31m0[m -> [32m321564[m bytes
+ ...PasekArdianaSindu__KomunikasiData_TugasPrt8.pdf |   Bin [31m0[m -> [32m389848[m bytes
+ .../TUGAS_UAS_240010039_PasekArdianaSindu.pdf      |   Bin [31m0[m -> [32m150356[m bytes
+ .../UAS_240010039_PasekArdianaSindu.pdf            |   Bin [31m0[m -> [32m227852[m bytes
+ ...Sindu_Tugas-OrganisasidanArsitekturKomputer.pdf |   Bin [31m0[m -> [32m182720[m bytes
+ ...asekArdianaSindu_Tugas1-SistemBilangan_Prt2.pdf |   Bin [31m0[m -> [32m298006[m bytes
+ ...anaSindu_PemrogramanKomputer_ProjectProgram.pdf |   Bin [31m0[m -> [32m1857631[m bytes
+ ...asekArdianaSindu_PemrogramanKomputer_Tugas1.pdf |   Bin [31m0[m -> [32m222626[m bytes
+ ...9_PasekArdianaSindu_PemrogramanKomputer_UAS.pdf |   Bin [31m0[m -> [32m421318[m bytes
+ ...9_PasekArdianaSindu_PemrogramanKomputer_UTS.pdf |   Bin [31m0[m -> [32m367504[m bytes
+ ...ekArdianaSindu_PraktikumSistemOperasi_Kuis1.pdf |   Bin [31m0[m -> [32m178083[m bytes
+ ...ekArdianaSindu_PraktikumSistemOperasi_Kuis2.pdf |   Bin [31m0[m -> [32m819871[m bytes
+ ...039_PasekArdianaSindu_SistemOperasi_Tugas-1.zip |   Bin [31m0[m -> [32m429478[m bytes
+ ...rdianaSindu_ProbabilitasdanStatistik_Tugas1.pdf |   Bin [31m0[m -> [32m224181[m bytes
+ ...rdianaSindu_ProbabilitasdanStatistik_Tugas2.pdf |   Bin [31m0[m -> [32m276061[m bytes
+ ...rdianaSindu_ProbabilitasdanStatistik_Tugas3.pdf |   Bin [31m0[m -> [32m139458[m bytes
+ ...rdianaSindu_ProbabilitasdanStatistik_Tugas4.pdf |   Bin [31m0[m -> [32m83390[m bytes
+ ...ekArdianaSindu_ProbabilitasdanStatistik_UTS.pdf |   Bin [31m0[m -> [32m234207[m bytes
+ ...litas&Statistik-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m233537[m bytes
+ ...240010039_PasekArdianaSindu_Kuis-SeniBudaya.pdf |   Bin [31m0[m -> [32m279081[m bytes
+ ...0010039_PasekArdianaSindu_Tugas1-SeniBudaya.pdf |   Bin [31m0[m -> [32m430675[m bytes
+ ...kArdianaSindu_SistemdanJaringanKomputer-UAS.pdf |   Bin [31m0[m -> [32m225741[m bytes
+ ...kArdianaSindu_SistemdanJaringanKomputer_UTS.pdf |   Bin [31m0[m -> [32m301361[m bytes
+ ...u_TugasSubnetting-SistemdanJaringanKomputer.pdf |   Bin [31m0[m -> [32m82428[m bytes
+ .../Sistem Lampu Mobil Otomatis Anti Silau.pdf     |   Bin [31m0[m -> [32m161522[m bytes
+ Tugas S4/HukumSiber/Tugas1-HukumSiber.pdf          |   Bin [31m0[m -> [32m225421[m bytes
+ Tugas S4/HukumSiber/Tugas2-HukumSiber.pdf          |   Bin [31m0[m -> [32m253578[m bytes
+ .../PasekArdianaSindu_240010039_Refleksi.pdf       |   Bin [31m0[m -> [32m172692[m bytes
+ .../TugasKelompok3-LaporanAnalisisUsability.pdf    |   Bin [31m0[m -> [32m221368[m bytes
+ ...usiadanKomputer-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m2462966[m bytes
+ ...anusia&Komputer-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m1368564[m bytes
+ ...40010039-PasekArdianaSindu-TugasPert11dan12.pdf |   Bin [31m0[m -> [32m219739[m bytes
+ .../240010039-PasekArdianaSindu-UTSKPT.pdf         |   Bin [31m0[m -> [32m310035[m bytes
+ ...Discussion2-KomputasiParallel&Terdistribusi.pdf |   Bin [31m0[m -> [32m440407[m bytes
+ .../Dokuemen/ProyekKomputasiParalel.pdf            |   Bin [31m0[m -> [32m1699978[m bytes
+ .../Media/ImplementasiHardware.png                 |   Bin [31m0[m -> [32m923159[m bytes
+ .../Media/Screenshot 2026-06-30 095446.png         |   Bin [31m0[m -> [32m393479[m bytes
+ .../Media/Screenshot 2026-06-30 095457.png         |   Bin [31m0[m -> [32m91990[m bytes
+ .../Media/Screenshot 2026-06-30 095508.png         |   Bin [31m0[m -> [32m89077[m bytes
+ .../Media/Screenshot 2026-06-30 095519.png         |   Bin [31m0[m -> [32m56521[m bytes
+ .../Media/Screenshot 2026-06-30 095551.png         |   Bin [31m0[m -> [32m57424[m bytes
+ .../Media/Screenshot 2026-06-30 095616.png         |   Bin [31m0[m -> [32m158888[m bytes
+ .../Media/Screenshot 2026-06-30 095623.png         |   Bin [31m0[m -> [32m167573[m bytes
+ .../Media/Screenshot 2026-06-30 095630.png         |   Bin [31m0[m -> [32m183023[m bytes
+ .../Media/Screenshot 2026-06-30 095712.png         |   Bin [31m0[m -> [32m162451[m bytes
+ .../Media/Screenshot 2026-06-30 095722.png         |   Bin [31m0[m -> [32m222143[m bytes
+ .../Media/Screenshot 2026-06-30 100149.png         |   Bin [31m0[m -> [32m152304[m bytes
+ .../UAS-SelfCheckoutPayment/admin.css              |   200 [32m+[m
+ .../UAS-SelfCheckoutPayment/admin.html             |   484 [32m+[m
+ .../UAS-SelfCheckoutPayment/admin.js               |   665 [32m+[m
+ .../UAS-SelfCheckoutPayment/checkout.js            |   493 [32m+[m
+ .../UAS-SelfCheckoutPayment/index.html             |   253 [32m+[m
+ .../UAS-SelfCheckoutPayment/shared.js              |   183 [32m+[m
+ .../UAS-SelfCheckoutPayment/style.css              |  1454 [32m++[m
+ .../PRAKTIKUM MIKROKONTROLERN_240010039.pdf        |   Bin [31m0[m -> [32m379085[m bytes
+ ...KUM-MIKROKONTROLER-PERTEMUAN11-12_240010039.pdf |   Bin [31m0[m -> [32m272962[m bytes
+ ...KTIKUM-MIKROKONTROLER-PERTEMUAN13_240010039.pdf |   Bin [31m0[m -> [32m368661[m bytes
+ ...AKTIKUM-MIKROKONTROLER-PERTEMUAN4_240010039.pdf |   Bin [31m0[m -> [32m685825[m bytes
+ ...AKTIKUM-MIKROKONTROLER-PERTEMUAN6_240010039.pdf |   Bin [31m0[m -> [32m352907[m bytes
+ ...AKTIKUM-MIKROKONTROLER-PERTEMUAN7_240010039.pdf |   Bin [31m0[m -> [32m322316[m bytes
+ ...AKTIKUM-MIKROKONTROLER-PERTEMUAN8_240010039.pdf |   Bin [31m0[m -> [32m390892[m bytes
+ ...AKTIKUM-MIKROKONTROLER-PERTEMUAN9_240010039.pdf |   Bin [31m0[m -> [32m316662[m bytes
+ ...mMikrokontroler-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m247917[m bytes
+ ...241_240010039_PasekArdianaSindu_MiniProject.pdf |   Bin [31m0[m -> [32m883599[m bytes
+ .../UTS_BA241_240010039_PasekArdianaSindu.pdf      |   Bin [31m0[m -> [32m4216737[m bytes
+ ...alisisdanRiviewLiteraturPenetratrionTesting.pdf |   Bin [31m0[m -> [32m5231870[m bytes
+ ...0039-PasekArdianaSindu-UASPeretasanKomputer.pdf |   Bin [31m0[m -> [32m199004[m bytes
+ ...0039-PasekArdianaSindu-UTSPeretasanKomputer.pdf |   Bin [31m0[m -> [32m232285[m bytes
+ .../Tugas_IoT_240010039_PasekArdianaSindu.pdf      |   Bin [31m0[m -> [32m397435[m bytes
+ ...aringanKomputer-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m746111[m bytes
+ ...nKomputer-BB241-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m312308[m bytes
+ .../240010039--Tugas1-Pertemuan3.pdf               |   Bin [31m0[m -> [32m66490[m bytes
+ .../240010039-Perteemuan4.pdf                      |   Bin [31m0[m -> [32m199518[m bytes
+ .../RekayasaPerangkatLunak/240010039-Tugas2.pdf    |   Bin [31m0[m -> [32m254078[m bytes
+ ...aPerangkatLunak-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m456474[m bytes
+ ...kRekayasaPerangkatLunak_SistemSelf-Checkout.pdf |   Bin [31m0[m -> [32m1721014[m bytes
+ .../DPPL-Revisi-Kelompok2.pdf                      |   Bin [31m0[m -> [32m1514571[m bytes
+ .../PDHUPL-Revisi-Kelompok2.pdf                    |   Bin [31m0[m -> [32m200775[m bytes
+ .../SKPL-Revisi-Kelompok2.pdf                      |   Bin [31m0[m -> [32m257852[m bytes
+ .../UTS-SisrtemKasirSelftPayment/index.html        |   457 [32m+[m
+ .../UTS-SisrtemKasirSelftPayment/script.js         |   787 [32m+[m
+ .../UTS-SisrtemKasirSelftPayment/style.css         |  1424 [32m++[m
+ ...rAktuator-240010039-PasekArdianaSindu-BB241.pdf |   Bin [31m0[m -> [32m121016[m bytes
+ ...rAktuator_240010039_PasekArdianaSindu_BB241.pdf |   Bin [31m0[m -> [32m457631[m bytes
+ ...rAktuator_240010039_PasekArdianaSindu_BB241.pdf |   Bin [31m0[m -> [32m359354[m bytes
+ ...ionerPertemuan1-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m158945[m bytes
+ ...ionerPertemuan2-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m146401[m bytes
+ ...0039-PasekArdianaSindu-KecerdasanArtifisial.pdf |   Bin [31m0[m -> [32m142060[m bytes
+ ...0039-PasekArdianaSindu-KecerdasanArtifisial.pdf |   Bin [31m0[m -> [32m180154[m bytes
+ ...belumPertemuan2-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m131048[m bytes
+ ...belumPertemuan3-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m122444[m bytes
+ ...belumPertemuan5-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m109448[m bytes
+ .../Tugas1-SistemPakarUMKM/README.md               |   259 [32m+[m
+ .../Tugas1-SistemPakarUMKM/sipakar_handmade.py     |  1352 [32m++[m
+ .../test_sipakar_handmade.py                       |  1093 [32m++[m
+ Tugas S5/Kewirausahaan/TugasKewirausahaan.pdf      |   Bin [31m0[m -> [32m133311[m bytes
+ ...ndalamanMateri2-240010039-PasekArdianaSindu.pdf |   Bin [31m0[m -> [32m154380[m bytes
+ ...rdianaSindu-RangkumanBlokCPMK061-Pertemuan3.pdf |   Bin [31m0[m -> [32m148316[m bytes
+ ...nulisanDuniaProfesional-Tugas1a-ArtiklJurnal.7z |   Bin [31m0[m -> [32m9567016[m bytes
+ ...verlay 16QAM using dual cameras for rolling.pdf |   Bin [31m0[m -> [32m2335967[m bytes
+ ... shutter-based optical camera communication.pdf |   Bin [31m0[m -> [32m3854691[m bytes
+ ...Communication System for Indoor Application.pdf |   Bin [31m0[m -> [32m6822179[m bytes
+ ...-the-temporal-perception-difference-between.pdf | 17008 [32m+++++++++++++++++++[m
+ ...information-display-introduction-and-survey.pdf |   Bin [31m0[m -> [32m1339337[m bytes
+ ...Mobility Environment Based on Deep Learning.pdf |   Bin [31m0[m -> [32m3096483[m bytes
+ ...l RGB color imaging with a millimeter-scale.pdf |   Bin [31m0[m -> [32m2162966[m bytes
+ ...LED strips for optical camera communication.pdf |   Bin [31m0[m -> [32m3900128[m bytes
+ ...olling-Shutter Optical Camera Communication.pdf |   Bin [31m0[m -> [32m5548311[m bytes
+ ...ht-artefact-effects-in-commercial-led-lamps.pdf |   Bin [31m0[m -> [32m1125895[m bytes
+ ...40010039-PasekArdianaSindu-MatriksLiteratur.pdf |   Bin [31m0[m -> [32m221670[m bytes
+ 201 files changed, 34100 insertions(+)
