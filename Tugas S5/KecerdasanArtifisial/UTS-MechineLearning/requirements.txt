@@ -1,0 +1,7 @@
+# Dependensi Python Minimal untuk Smart Room Lighting System
+# UTS Kecerdasan Artifisial
+
+numpy>=2.0.0
+pandas>=2.0.0
+scikit-learn>=1.5.0
+matplotlib>=3.8.0

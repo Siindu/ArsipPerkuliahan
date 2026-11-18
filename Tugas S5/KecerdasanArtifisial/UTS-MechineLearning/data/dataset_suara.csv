@@ -1,0 +1,13 @@
+ID,RMS_Dalam,RMS_Luar,Frekuensi_Aktivitas_Dalam,Kelas
+D01,Tinggi,Rendah,Tinggi,Aktivitas Dalam
+D02,Tinggi,Rendah,Tinggi,Aktivitas Dalam
+D03,Tinggi,Tinggi,Tinggi,Aktivitas Dalam
+D04,Tinggi,Rendah,Tinggi,Aktivitas Dalam
+D05,Rendah,Tinggi,Rendah,Gangguan Luar
+D06,Rendah,Tinggi,Rendah,Gangguan Luar
+D07,Tinggi,Tinggi,Rendah,Gangguan Luar
+D08,Rendah,Tinggi,Rendah,Gangguan Luar
+D09,Rendah,Rendah,Rendah,Tidak Ada Aktivitas
+D10,Rendah,Rendah,Rendah,Tidak Ada Aktivitas
+D11,Tinggi,Rendah,Rendah,Tidak Ada Aktivitas
+D12,Rendah,Rendah,Rendah,Tidak Ada Aktivitas
